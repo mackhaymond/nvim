@@ -9,13 +9,17 @@ return {
             {
                 "<Tab>",
                 function()
+                    local nes = require("sidekick.nes")
                     -- <Tab> is <C-i>, so with no suggestion it still jumps forward
-                    if not require("sidekick").nes_jump_or_apply() then
+                    if not nes.have() then
                         return "<Tab>"
                     end
+                    -- start a fresh undo block so one `u` takes back just the suggestion
+                    vim.cmd("let &undolevels = &undolevels")
+                    nes.apply()
                 end,
                 expr = true,
-                desc = "Goto/apply next edit suggestion",
+                desc = "Apply next edit suggestion",
             },
         },
     },
