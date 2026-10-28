@@ -64,6 +64,22 @@ end
 
 local noop = function() end
 
+-- copilot (for sidekick's next edit suggestions) skips the same buffers
+-- copilot.lua did, plus .env files
+local copilot_skip_ft = {
+    yaml = true, markdown = true, help = true, gitcommit = true,
+    gitrebase = true, hgcommit = true, svn = true, cvs = true,
+}
+vim.lsp.config('copilot', {
+    root_dir = function(bufnr, on_dir)
+        local name = vim.fs.basename(vim.api.nvim_buf_get_name(bufnr))
+        if copilot_skip_ft[vim.bo[bufnr].filetype] or vim.bo[bufnr].buftype ~= ''
+            or not vim.bo[bufnr].buflisted or name:match('^%.env') then
+            return
+        end
+        on_dir(vim.fs.root(bufnr, '.git'))
+    end,
+})
 
 require('mason-lspconfig').setup({
     ensure_installed = { 'basedpyright' },

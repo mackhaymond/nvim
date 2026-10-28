@@ -42,7 +42,6 @@ return {
         dependencies = {
             'L3MON4D3/LuaSnip',
             'folke/lazydev.nvim',
-            'fang2hou/blink-copilot',
             'saghen/blink.compat',
         },
         ---@module 'blink.cmp'
@@ -73,9 +72,9 @@ return {
             snippets = { preset = 'luasnip' },
 
             sources = {
-                -- lite (lua/lite.lua) has no LSP / lazydev / conjure / copilot
+                -- lite (lua/lite.lua) has no LSP / lazydev / conjure
                 default = vim.g.lite and { 'path', 'snippets', 'buffer' }
-                    or { 'lsp', 'path', 'snippets', 'buffer', 'lazydev', 'conjure', 'copilot' },
+                    or { 'lsp', 'path', 'snippets', 'buffer', 'lazydev', 'conjure' },
                 per_filetype = not vim.g.lite and {
                     lua = { inherit_defaults = true, 'lazydev' },
                 } or nil,
@@ -88,15 +87,6 @@ return {
                     conjure = {
                         name = 'conjure',
                         module = 'blink.compat.source',
-                    },
-                    copilot = {
-                        name = 'copilot',
-                        module = 'blink-copilot',
-                        score_offset = 100,
-                        async = true,
-                        opts = {
-                            max_completions = 3,
-                        },
                     },
                     buffer = {
                         min_keyword_length = 3,
