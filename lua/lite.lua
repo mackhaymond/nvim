@@ -3,7 +3,7 @@
 -- Keeps how editing FEELS — colors, treesitter, completion keys, pairs,
 -- surround, statusline, cmdline, motions, file nav — and drops everything
 -- heavy or integration-y (LSP + Mason, copilot, codesnap, dap, git, …). The
--- remote has a disk quota; Mason (which also holds the copilot server) is 300MB+.
+-- remote has a disk quota; copilot.lua alone is ~400MB and Mason ~300MB.
 --
 -- Selected from the same lua/plugins/*.lua files the Mac loads, so a tweak to
 -- any kept plugin applies on both machines. Plugins pulled in by a kept file

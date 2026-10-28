@@ -49,6 +49,21 @@ return {
         opts = {
             keymap = {
                 preset = 'super-tab',
+                -- super-tab, plus: with the menu closed, <Tab> accepts copilot's ghost text
+                ['<Tab>'] = {
+                    function(cmp)
+                        if cmp.snippet_active() then return cmp.accept() else return cmp.select_and_accept() end
+                    end,
+                    function()
+                        local copilot = package.loaded['copilot.suggestion']
+                        if copilot and copilot.is_visible() then
+                            copilot.accept()
+                            return true
+                        end
+                    end,
+                    'snippet_forward',
+                    'fallback',
+                },
                 ['<C-e>'] = { 'hide', 'fallback' },
                 ['<C-y>'] = { 'select_and_accept', 'fallback' },
                 ['<C-l>'] = { 'accept', 'fallback' },

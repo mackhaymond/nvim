@@ -29,22 +29,21 @@ return {
                     lualine_a = { 'mode' },
                     lualine_b = { 'branch', 'diff', 'diagnostics' },
                     lualine_c = { 'filename' },
-                    -- sidekick isn't installed in lite mode (lua/lite.lua)
+                    -- copilot-lualine isn't installed in lite mode (lua/lite.lua)
                     lualine_x = vim.list_extend(vim.g.lite and {} or {
                         -- require("opencode_lualine").component,
                         {
-                            -- copilot status: red on error, yellow while fetching a suggestion
-                            function() return " " end,
-                            color = function()
-                                local status = require("sidekick.status").get()
-                                if status then
-                                    return status.kind == "Error" and "DiagnosticError"
-                                        or status.busy and "DiagnosticWarn" or "Special"
-                                end
-                            end,
-                            cond = function()
-                                return require("sidekick.status").get() ~= nil
-                            end,
+                            'copilot',
+                            symbols = {
+                                status = {
+                                    icons = {
+                                        enabled = " ",
+                                        disabled = " ",
+                                        warning = " ",
+                                        unknown = " "
+                                    }
+                                }
+                            }
                         },
                     }, {
                         'encoding',
