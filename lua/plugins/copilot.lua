@@ -4,7 +4,7 @@ return {
         cmd = "Copilot",
         event = "InsertEnter",
         init = function()
-            -- hide the ghost text while blink's menu is open, so <Tab> means one thing
+            -- hide the ghost text while blink's menu is open, so <C-l> means one thing
             vim.api.nvim_create_autocmd("User", {
                 pattern = "BlinkCmpMenuOpen",
                 callback = function() vim.b.copilot_suggestion_hidden = true end,
@@ -15,7 +15,7 @@ return {
             })
         end,
         opts = {
-            -- grey ghost text as you type; <Tab> accepts it (wired in blink's
+            -- grey ghost text as you type; <C-l> accepts it (wired in blink's
             -- keymap, lua/plugins/lsp.lua), <C-]> dismisses
             suggestion = {
                 enabled = true,
