@@ -1,3 +1,12 @@
+-- cycle neocodeium's suggestions when one is showing (blink keymap below)
+local function ai_cycle(n)
+    local neocodeium = package.loaded['neocodeium']
+    if neocodeium and neocodeium.visible() then
+        vim.schedule(function() neocodeium.cycle(n) end)
+        return true
+    end
+end
+
 return {
     {
         'neovim/nvim-lspconfig',
@@ -47,27 +56,49 @@ return {
         ---@module 'blink.cmp'
         ---@type blink.cmp.Config
         opts = {
+            -- <Tab> and <CR> are left alone. Menu: <C-y> accept, <C-n>/<C-p> move,
+            -- <C-e> open/close. AI (neocodeium, on demand): <C-l> ask/accept,
+            -- <C-j> accept one line, <C-n>/<C-p> cycle. <C-n>/<C-p> also jump
+            -- snippet placeholders while the menu is closed.
             keymap = {
-                preset = 'super-tab',
-                ['<C-e>'] = { 'hide', 'fallback' },
+                preset = 'none',
+                ['<C-e>'] = { 'hide', 'show' },
                 ['<C-y>'] = { 'select_and_accept', 'fallback' },
-                -- <C-l> takes neocodeium's ghost text first (<Tab>/<C-y> take the menu),
-                -- and accepts the menu item when there's no ghost text
+                ['<C-n>'] = { 'select_next', 'snippet_forward', function() return ai_cycle(1) end, 'fallback_to_mappings' },
+                ['<C-p>'] = { 'select_prev', 'snippet_backward', function() return ai_cycle(-1) end, 'fallback_to_mappings' },
+                ['<Down>'] = { 'select_next', 'fallback' },
+                ['<Up>'] = { 'select_prev', 'fallback' },
+                ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
+                ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
+                ['<C-k>'] = { 'show_signature', 'hide_signature', 'fallback' },
+                -- AI only (the menu is <C-y>'s): accept the AI text if it's showing,
+                -- otherwise close the menu and ask neocodeium for a suggestion
                 ['<C-l>'] = {
+                    function(cmp)
+                        local ok, neocodeium = pcall(require, 'neocodeium')
+                        if not ok then return end
+                        cmp.hide()
+                        if neocodeium.visible() then
+                            -- safe under blink's textlock: neocodeium inserts via
+                            -- feedkeys and a scheduled set_lines
+                            neocodeium.accept()
+                        else
+                            vim.schedule(neocodeium.cycle_or_complete)
+                        end
+                        return true
+                    end,
+                },
+                ['<C-j>'] = {
                     function(cmp)
                         local neocodeium = package.loaded['neocodeium']
                         if neocodeium and neocodeium.visible() then
                             cmp.hide()
-                            -- safe under blink's textlock: neocodeium inserts via
-                            -- feedkeys and a scheduled set_lines
-                            neocodeium.accept()
+                            neocodeium.accept_line()
                             return true
                         end
                     end,
-                    'accept',
                     'fallback',
                 },
-                ['<CR>']  = { 'fallback' },
             },
 
             appearance = {

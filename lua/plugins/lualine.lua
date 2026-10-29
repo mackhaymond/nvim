@@ -33,12 +33,19 @@ return {
                     lualine_x = vim.list_extend(vim.g.lite and {} or {
                         -- require("opencode_lualine").component,
                         {
-                            -- windsurf: lit when suggesting here, yellow while connecting, grey when off
-                            function() return "󰚩 " end,
+                            -- windsurf: "…" thinking, "1/3" suggestions showing, "none" if it had
+                            -- nothing; grey when off here, yellow while connecting
+                            function()
+                                local label = vim.g.neocodeium_label or ""
+                                if label == "*" then return "󰚩 …" end
+                                if label == "0" then return "󰚩 none" end
+                                if label ~= "" then return "󰚩 " .. label end
+                                return "󰚩 "
+                            end,
                             cond = function() return package.loaded["neocodeium"] ~= nil end,
                             color = function()
                                 local status, server = require("neocodeium").get_status()
-                                if server == 1 then return "DiagnosticWarn" end
+                                if server == 1 or vim.g.neocodeium_label == "*" then return "DiagnosticWarn" end
                                 if status ~= 0 or server ~= 0 then return "Comment" end
                                 return "Special"
                             end,
