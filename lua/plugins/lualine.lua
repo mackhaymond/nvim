@@ -29,21 +29,19 @@ return {
                     lualine_a = { 'mode' },
                     lualine_b = { 'branch', 'diff', 'diagnostics' },
                     lualine_c = { 'filename' },
-                    -- copilot-lualine isn't installed in lite mode (lua/lite.lua)
+                    -- neocodeium isn't installed in lite mode (lua/lite.lua)
                     lualine_x = vim.list_extend(vim.g.lite and {} or {
                         -- require("opencode_lualine").component,
                         {
-                            'copilot',
-                            symbols = {
-                                status = {
-                                    icons = {
-                                        enabled = " ",
-                                        disabled = " ",
-                                        warning = " ",
-                                        unknown = " "
-                                    }
-                                }
-                            }
+                            -- windsurf: lit when suggesting here, yellow while connecting, grey when off
+                            function() return "󰚩 " end,
+                            cond = function() return package.loaded["neocodeium"] ~= nil end,
+                            color = function()
+                                local status, server = require("neocodeium").get_status()
+                                if server == 1 then return "DiagnosticWarn" end
+                                if status ~= 0 or server ~= 0 then return "Comment" end
+                                return "Special"
+                            end,
                         },
                     }, {
                         'encoding',

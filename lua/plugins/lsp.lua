@@ -51,13 +51,14 @@ return {
                 preset = 'super-tab',
                 ['<C-e>'] = { 'hide', 'fallback' },
                 ['<C-y>'] = { 'select_and_accept', 'fallback' },
-                -- with the menu closed, <C-l> accepts copilot's ghost text instead
+                -- with the menu closed, <C-l> accepts neocodeium's ghost text instead
                 ['<C-l>'] = {
                     'accept',
                     function()
-                        local copilot = package.loaded['copilot.suggestion']
-                        if copilot and copilot.is_visible() then
-                            copilot.accept()
+                        local neocodeium = package.loaded['neocodeium']
+                        if neocodeium and neocodeium.visible() then
+                            -- blink's maps run under textlock; edit right after
+                            vim.schedule(neocodeium.accept)
                             return true
                         end
                     end,
