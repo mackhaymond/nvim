@@ -51,17 +51,20 @@ return {
                 preset = 'super-tab',
                 ['<C-e>'] = { 'hide', 'fallback' },
                 ['<C-y>'] = { 'select_and_accept', 'fallback' },
-                -- with the menu closed, <C-l> accepts neocodeium's ghost text instead
+                -- <C-l> takes neocodeium's ghost text first (<Tab>/<C-y> take the menu),
+                -- and accepts the menu item when there's no ghost text
                 ['<C-l>'] = {
-                    'accept',
-                    function()
+                    function(cmp)
                         local neocodeium = package.loaded['neocodeium']
                         if neocodeium and neocodeium.visible() then
-                            -- blink's maps run under textlock; edit right after
-                            vim.schedule(neocodeium.accept)
+                            cmp.hide()
+                            -- safe under blink's textlock: neocodeium inserts via
+                            -- feedkeys and a scheduled set_lines
+                            neocodeium.accept()
                             return true
                         end
                     end,
+                    'accept',
                     'fallback',
                 },
                 ['<CR>']  = { 'fallback' },
