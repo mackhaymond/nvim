@@ -1,0 +1,25 @@
+-- Live PDF in a tmux pane on the right (sixel) for Typst and LaTeX.
+-- Typst compiles through tinymist (live as you type, unsaved edits included);
+-- LaTeX through vimtex's latexmk. typst-preview.nvim (<leader>mp, browser) and
+-- vimtex's Skim (\lv) still work; pdfpane mutes Skim's auto-open while it's up.
+-- Sync: the pane follows the cursor (synctex / tinymist), and clicking the page
+-- jumps the editor to that source line.
+-- Multi-file Typst: `:let b:pdfpane_main = 'main.typ'` (or g:) in the chapter.
+local ft = { "typst", "tex" }
+
+return {
+    {
+        dir = "~/projects/nvim_dev/pdfpane.nvim",
+        name = "pdfpane.nvim",
+        ft = ft,
+        cmd = "PdfPane",
+        keys = {
+            { "<leader>mv", "<cmd>PdfPane<cr>",      ft = ft, desc = "PDF pane: toggle (live)" },
+            { "<leader>ms", "<cmd>PdfPane sync<cr>", ft = ft, desc = "PDF pane: page at cursor" },
+            { "<leader>mf", "<cmd>PdfPane follow<cr>", ft = ft, desc = "PDF pane: toggle follow cursor" },
+            { "<leader>mj", "<cmd>PdfPane next<cr>", ft = ft, desc = "PDF pane: next page" },
+            { "<leader>mk", "<cmd>PdfPane prev<cr>", ft = ft, desc = "PDF pane: previous page" },
+        },
+        opts = {},
+    },
+}
