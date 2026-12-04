@@ -31,9 +31,6 @@ return {
                 "rcarriga/nvim-notify",
                 opts = {
                     timeout = 2000,
-                    -- no fade/slide: each animation frame redraws the float,
-                    -- which flickers through tmux
-                    stages = "static",
                 },
             },
         }
