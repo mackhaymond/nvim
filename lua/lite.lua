@@ -25,7 +25,7 @@ M.spec = {
     { import = "plugins.grapple" },   -- telescope's config loads its extension
     { import = "plugins.undotree" },
     { import = "plugins.tmux" },
-    { import = "plugins.wrapping" },  -- after/ftplugin/{markdown,tex}.lua require it
+    { import = "plugins.wrapping" },  -- after/ftplugin/{markdown,tex,text,typst}.lua require it
 
     { "nvim-lua/plenary.nvim", lazy = true }, -- telescope needs it; the Mac gets it via other files
 
