@@ -20,6 +20,16 @@ vim.opt.incsearch = true
 
 vim.opt.termguicolors = true
 
+-- Inside tmux, don't wrap redraws in synchronized output (?2026). tmux
+-- answers every ?2026l with a redraw of the WHOLE pane, so each small
+-- update (a toast animation frame, a diagnostic underline) went to the
+-- terminal as a full-screen repaint: measured 2.5 MB vs 0.19 MB for two
+-- notify toasts at 160x45, and visible flicker. tmux batches the pane's
+-- output into its own synchronized client updates anyway.
+if vim.env.TMUX then
+    vim.opt.termsync = false
+end
+
 vim.opt.scrolloff = 15
 vim.opt.isfname:append("@-@")
 
