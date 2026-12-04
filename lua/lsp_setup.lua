@@ -186,6 +186,8 @@ vim.lsp.config('harper_ls', {
             -- `z=` offers fixes plus add-to-dictionary (user/workspace/file) and ignore
             codeActions = { ForceStable = false },
             markdown = { IgnoreLinkTitle = true },
+            -- headings in sentence case are fine
+            linters = { UseTitleCase = false },
         },
     },
 })
