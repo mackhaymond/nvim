@@ -5,7 +5,9 @@
 -- Sync: the pane follows the cursor (synctex / tinymist), and clicking the page
 -- jumps the editor to that source line.
 -- Multi-file Typst: `:let b:pdfpane_main = 'main.typ'` (or g:) in the chapter.
-local ft = { "typst", "tex" }
+-- Markdown renders through typst + cmarker (live, unsaved edits included);
+-- <leader>mp there is still the glow preview.
+local ft = { "typst", "tex", "markdown" }
 
 return {
     {
