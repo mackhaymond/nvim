@@ -24,6 +24,8 @@ return {
                 -- See https://github.com/eclipse/eclipse.jdt.ls/wiki/Running-the-JAVA-LS-server-from-the-command-line#initialize-request
                 -- for a list of options
                 root_dir = dir,
+                -- started outside vim.lsp.enable, so vim.lsp.config('*') doesn't reach it
+                capabilities = require('lsp_setup').capabilities(),
                 settings = {
                     java = {},
                 },

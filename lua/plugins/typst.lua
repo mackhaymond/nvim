@@ -5,6 +5,6 @@ return {
     opts = {}, -- lazy.nvim will implicitly calls `setup {}`
     dependencies_bin = { tinymist = 'tinymist' },
     keys = {
-        { '<leader>mp', '<cmd>TypstPreviewToggle<cr>', ft = 'typst', desc = 'Toggle Typst Preview' },
+        { '<leader>mp', '<cmd>TypstPreviewToggle<cr>', ft = 'typst', desc = 'Writing: browser preview (toggle)' },
     },
 }

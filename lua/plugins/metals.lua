@@ -7,6 +7,8 @@ return {
         ft = { "scala", "sbt" },
         opts = function()
             local metals_config = require("metals").bare_config()
+            -- started outside vim.lsp.enable, so vim.lsp.config('*') doesn't reach it
+            metals_config.capabilities = require('lsp_setup').capabilities()
             metals_config.on_attach = function(client, bufnr)
                 -- your on_attach function
             end
