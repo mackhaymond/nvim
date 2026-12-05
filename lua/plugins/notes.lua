@@ -17,6 +17,18 @@ return {
                 new_lecture = "<leader>nn", -- Notes: new lecture
                 courses = "<leader>nc", -- Notes: courses
             },
+            -- ;;…;; expander (daemon: expander/daemon.py, contract: expander/PROTOCOL.md)
+            expand = {
+                enabled = true,
+                keys = {
+                    fire = "<leader>me", -- fire marker (accepts if its block is staged)
+                    fire_insert = { "<C-g><C-e>", "<C-g>e" }, -- <C-;> can't pass tmux (extended-keys off)
+                    accept = "<leader>my", -- <leader>ma is harper's toggle
+                    reject = "<leader>mr", -- reject staged / cancel running / dismiss ✗
+                    jobs = "<leader>ml", -- job list; alternatives on an applied expansion
+                    answer = "<leader>mq",
+                },
+            },
         },
     },
 }

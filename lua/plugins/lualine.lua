@@ -51,6 +51,10 @@ return {
                             end,
                         },
                     }, {
+                        { -- ;;…;; expander jobs, e.g. "AI 2⋯ 1?" (empty when nothing is pending)
+                            function() return require("notes.expand").status() end,
+                            cond = function() return package.loaded["notes.expand"] ~= nil end,
+                        },
                         'encoding',
                         'fileformat',
                         'filetype'
