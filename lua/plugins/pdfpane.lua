@@ -5,6 +5,7 @@
 --   ms     PDF pane: go to the page at the cursor        (all three)
 --   mf     PDF pane: follow the cursor on/off            (all three)
 --   mj mk  PDF pane: next / previous page                (all three)
+--   mi     PDF pane: go into it (its own keys; C-h/Esc back). Also C-l at the right edge
 --   mp     browser preview        browser preview        PDF in Skim
 --          MarkdownPreviewToggle  TypstPreviewToggle     VimtexView
 --   mr     render in buffer       -                      -
@@ -39,6 +40,7 @@ return {
             { "<leader>mf", "<cmd>PdfPane follow<cr>", ft = ft, desc = "PDF pane: toggle follow cursor" },
             { "<leader>mj", "<cmd>PdfPane next<cr>", ft = ft, desc = "PDF pane: next page" },
             { "<leader>mk", "<cmd>PdfPane prev<cr>", ft = ft, desc = "PDF pane: previous page" },
+            { "<leader>mi", "<cmd>PdfPane focus<cr>", ft = ft, desc = "PDF pane: go into it (its own keys)" },
         },
         opts = {},
     },

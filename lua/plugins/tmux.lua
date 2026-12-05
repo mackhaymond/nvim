@@ -1,6 +1,9 @@
 return {
     {
         "christoomey/vim-tmux-navigator",
+        -- the plugin's own default maps would replace the keys below when it
+        -- loads (that's how C-l lost its PDF-pane branch); keep only ours
+        init = function() vim.g.tmux_navigator_no_mappings = 1 end,
         cmd = {
             "TmuxNavigateLeft",
             "TmuxNavigateDown",
