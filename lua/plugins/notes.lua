@@ -1,6 +1,6 @@
--- notes.nvim (local, ~/Desktop/notes/nvim): pdfpane shows the course book for lectures,
+-- notes.nvim (local, ~/code/projects/typst-notes/nvim): pdfpane shows the course book for lectures,
 -- :Lecture / :Course pickers, :LectureNew, and require("notes").open() for agents.
-local dir = vim.fn.expand("~/Desktop/notes/nvim")
+local dir = vim.fn.expand("~/code/projects/typst-notes/nvim")
 return {
     {
         dir = dir,
